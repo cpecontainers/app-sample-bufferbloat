@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/cpecontainers/app-sample-bufferbloat/compare/v0.2.0...v0.3.0) (2026-12-12)
+
+
+### Added
+
+* every release carries RDK-B bundles for arm64 and armv7 ([#8](https://github.com/cpecontainers/app-sample-bufferbloat/issues/8)) ([fc258e6](https://github.com/cpecontainers/app-sample-bufferbloat/commit/fc258e633a064a447322373f486aa4b149a138ef))
+
 ## [0.2.0](https://github.com/cpecontainers/app-sample-bufferbloat/compare/v0.1.1...v0.2.0) (2026-12-12)
 
 
