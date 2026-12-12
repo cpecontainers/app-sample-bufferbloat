@@ -36,3 +36,33 @@ records:
       - name: uninstall
         result: pass
         note: The process stopped.
+  - appVersion: 0.3.0
+    date: 2026-12-12
+    firmware:
+      name: RDK-B
+      version: 2026Q1
+      build: rdk-generic-broadband-image-armefi64-rdk-broadband-20261210003214
+      architecture: arm64
+      target: emulated
+    executionEnvironment: default (dsm, Dobby)
+    evidence:
+      tier: reproduced
+      harness: https://github.com/ispx-limited/cpe-labs
+      procedure: https://github.com/cpecontainers/app-template/blob/main/docs/testing.md
+    result: pass
+    measured:
+      # Resident memory, read to the nearest kilobyte.
+      memoryBytes: 444000
+    checks:
+      - name: install
+        result: pass
+        note: Installed by InstallDU() from a bundle made by rdkb/bundle.sh with the settings.
+      - name: test-server
+        result: pass
+        note: Downloaded and uploaded against a test server outside the gateway.
+      - name: wan-egress-http
+        result: pass
+        note: The report reached the collector. The emulated link has no queue, so the figures mean nothing.
+      - name: uninstall
+        result: pass
+        note: The process stopped.

@@ -111,6 +111,33 @@ name one architecture's image by itself.
 What other firmware needs is in the template's
 [gateway notes](https://github.com/cpecontainers/app-template/blob/main/docs/gateways.md).
 
+### On RDK-B
+
+RDK-B's software module manager fetches a tar of an OCI bundle over
+HTTP, and an install passes the app no settings: they are in the bundle.
+A release's bundle has no test server, which the app requires. Make a
+bundle around the released binary with
+[`rdkb/bundle.sh`](rdkb/bundle.sh), which needs `jq`:
+
+```bash
+rdkb/bundle.sh bufferbloat-aarch64-unknown-linux-musl arm64 bufferbloat.tar \
+  BUFFERBLOAT_DOWNLOAD_URL=http://<server>/download \
+  BUFFERBLOAT_UPLOAD_URL=http://<server>/upload \
+  BUFFERBLOAT_COLLECTOR_URL=http://<collector>/reports
+```
+
+Serve it from a host whose name has a dot in it, then:
+
+```
+Device.SoftwareModules.InstallDU(
+  URL="http://<host>/bufferbloat.tar",
+  UUID="<a UUID>",
+  ExecutionEnvRef="default")
+```
+
+The bundle shares the gateway's network and its resolver, so the load
+and the round trips are the gateway's own.
+
 ## Footprint
 
 | | |
@@ -137,6 +164,8 @@ received is kept. CI fails a binary over 1 MB.
   installed, downloaded, uploaded and posted its report. The emulated
   link has no queue, so both loads hit the byte cap in under a second
   and the figures mean nothing. `compatibility.yaml` has the record.
+- **RDK-B 2026Q1, emulated,** from a bundle made by `rdkb/bundle.sh`:
+  the same, with the same caveat about the figures.
 
 It has not been run on a real line or on hardware.
 
@@ -161,6 +190,11 @@ Each architecture's image is also tagged by itself, `<version>-amd64`,
 cannot read a multi-architecture image. `images-by-architecture.txt` on
 the release lists them by digest, and each is signed.
 
+Each release also carries `bufferbloat-rdkb-arm64.tar` and
+`bufferbloat-rdkb-armv7.tar`, for RDK-B, which pulls no image: OCI
+bundles around the same binaries, in the same `SHA256SUMS` and
+attestations.
+
 ## Limitations
 
 - Releases before 0.2.0 were signed when the organisation was named
@@ -173,5 +207,7 @@ the release lists them by digest, and each is signed.
   USP command. Settings are read at start.
 - No ICMP. Round trips are TCP connects, which include the server's
   accept.
+- The armv7 RDK-B bundle has not been run. The template's has, as a
+  32-bit process on the 64-bit reference image.
 - It does not know the line's rate, so it cannot say whether it
   saturated the line.
