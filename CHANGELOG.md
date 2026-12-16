@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/cpecontainers/app-sample-bufferbloat/compare/v0.3.0...v0.4.0) (2026-12-16)
+
+
+### Added
+
+* a linux/mips64 build, for big-endian Octeon gateways ([#10](https://github.com/cpecontainers/app-sample-bufferbloat/issues/10)) ([c7a89b5](https://github.com/cpecontainers/app-sample-bufferbloat/commit/c7a89b5fdb8d4061a3b16a03e789d8b6dd316cf5))
+
 ## [0.3.0](https://github.com/cpecontainers/app-sample-bufferbloat/compare/v0.2.0...v0.3.0) (2026-12-12)
 
 
