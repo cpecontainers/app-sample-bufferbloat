@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/cpecontainers/app-sample-bufferbloat/compare/v0.4.0...v0.4.1) (2026-12-22)
+
+
+### Fixed
+
+* stop when the gateway stops the app, on every runtime ([#12](https://github.com/cpecontainers/app-sample-bufferbloat/issues/12)) ([20f1df4](https://github.com/cpecontainers/app-sample-bufferbloat/commit/20f1df4933c811e39e7a2af55fab4844555bbcc0))
+
 ## [0.4.0](https://github.com/cpecontainers/app-sample-bufferbloat/compare/v0.3.0...v0.4.0) (2026-12-16)
 
 
